@@ -44,6 +44,9 @@ Next, configure the AtomVM start module and a flashing alias in `project/0`.
       aliases: [
         # An alias to simplify flashing.
         flash: [
+          # Force recompilation to pick up compile-time environment variable changes
+          # (e.g. WIFI_SSID, WIFI_PASSWORD, ZENOHD_CONNECT_ENDPOINTS).
+          "compile --force",
           "atomvm.packbeam",
           "atomvm.esp32.flash --port /dev/ttyACM0 --baud 921600"
         ]
@@ -72,12 +75,23 @@ This normally removes the need to run `export MIX_TARGET=avm_esp32` for this pro
 This file defines the `start/0` function called when AtomVM boots.
 The function performs the following steps:
 
-1. Read the saved SSID and password and connect to Wi-Fi.
-2. Configure the ZenohexPico connection endpoint.
+1. Obtain the Wi-Fi SSID and password (from the `WIFI_SSID` / `WIFI_PASSWORD` compile-time environment variables, or from NVS if not set) and connect to Wi-Fi.
+2. Configure the ZenohexPico connection endpoints from the `ZENOHD_CONNECT_ENDPOINTS` compile-time environment variable.
 3. Start GiocciPico as a child of a supervisor.
 4. Register the client, save `GiocciPicoExample.BasicCalc`, execute its functions and unregister the Client.
 
-Before running the sample, use the `:esp.nvs_put_binary/3` examples in the file
-to save your Wi-Fi SSID and password on the device.
-Also, change the Zenoh router endpoint and relay name to match your environment.
+Before running the sample, set `ZENOHD_CONNECT_ENDPOINTS` (required; comma-separated for multiple endpoints) when flashing.
+For Wi-Fi credentials, either pass `WIFI_SSID` and `WIFI_PASSWORD` via environment variables (which embeds them into the `.avm` file):
+
+```bash
+WIFI_SSID="SSID" WIFI_PASSWORD="Password" ZENOHD_CONNECT_ENDPOINTS="tcp/192.168.0.95:7447" mix flash
+```
+
+or save them to NVS on the device using the `:esp.nvs_put_binary/3` examples in the file and pass only `ZENOHD_CONNECT_ENDPOINTS`:
+
+```bash
+ZENOHD_CONNECT_ENDPOINTS="tcp/192.168.0.95:7447" mix flash
+```
+
+Also, change the relay name to match your environment if needed.
 If you put your SSID or password in the source code, do not commit them.
