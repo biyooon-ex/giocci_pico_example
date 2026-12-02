@@ -13,6 +13,9 @@ defmodule GiocciPicoExample.MixProject do
       ],
       aliases: [
         flash: [
+          # Force recompilation to pick up compile-time environment variable changes
+          # (e.g. WIFI_SSID, WIFI_PASSWORD, ZENOHD_CONNECT_ENDPOINTS).
+          "compile --force",
           "atomvm.packbeam",
           "atomvm.esp32.flash --port /dev/ttyACM0 --baud 921600"
         ]
