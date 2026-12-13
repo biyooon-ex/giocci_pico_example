@@ -76,11 +76,11 @@ This file defines the `start/0` function called when AtomVM boots.
 The function performs the following steps:
 
 1. Obtain the Wi-Fi SSID and password (from the `WIFI_SSID` / `WIFI_PASSWORD` compile-time environment variables, or from NVS if not set) and connect to Wi-Fi.
-2. Configure the ZenohexPico connection endpoint from the `ZENOHD_CONNECT_ENDPOINTS` compile-time environment variable.
+2. Configure the ZenohexPico connection endpoints from the `ZENOHD_CONNECT_ENDPOINTS` compile-time environment variable.
 3. Start GiocciPico as a child of a supervisor.
 4. Register the client, save `GiocciPicoExample.BasicCalc`, execute its functions and unregister the Client.
 
-Before running the sample, set `ZENOHD_CONNECT_ENDPOINTS` (required; only one endpoint is supported) when flashing.
+Before running the sample, set `ZENOHD_CONNECT_ENDPOINTS` (required; comma-separated for multiple endpoints) when flashing.
 For Wi-Fi credentials, either pass `WIFI_SSID` and `WIFI_PASSWORD` via environment variables (which embeds them into the `.avm` file):
 
 ```bash
